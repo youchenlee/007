@@ -14,6 +14,7 @@ import {
 } from "./game.js";
 
 let state = createInitialGame();
+const sound = createSoundController();
 
 const abilityGrid = document.querySelector("#ability-grid");
 const resultText = document.querySelector("#result-text");
@@ -31,6 +32,7 @@ const cpuPlayed = document.querySelector("#cpu-played");
 const roundTrack = document.querySelector("#round-track");
 const humanHeavenStatus = document.querySelector("#human-heaven-status");
 const cpuHeavenStatus = document.querySelector("#cpu-heaven-status");
+const soundToggle = document.querySelector("#sound-toggle");
 
 abilityGrid.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-ability]");
@@ -41,6 +43,13 @@ abilityGrid.addEventListener("click", (event) => {
 resetButton.addEventListener("click", () => {
   state = createInitialGame();
   render();
+  sound.play("reset");
+});
+
+soundToggle.addEventListener("click", () => {
+  sound.setEnabled(!sound.isEnabled());
+  renderSoundToggle();
+  sound.play("toggle");
 });
 
 function playRound(humanAbilityId) {
@@ -49,10 +58,13 @@ function playRound(humanAbilityId) {
   const cpuAbilityId = chooseCpuAbility(state);
   state = resolveRound(state, humanAbilityId, cpuAbilityId);
   render();
+  sound.playAbility(humanAbilityId);
+  sound.playRound(state, humanAbilityId, cpuAbilityId);
 }
 
 function render() {
   renderScores();
+  renderSoundToggle();
   renderMission();
   renderAgents();
   renderAbilities();
@@ -64,6 +76,11 @@ function renderScores() {
   humanScore.textContent = state.players.human.score;
   cpuScore.textContent = state.players.cpu.score;
   roundLabel.textContent = state.phase === "ended" ? "本局結束" : `第 ${state.round} 回合`;
+}
+
+function renderSoundToggle() {
+  soundToggle.textContent = sound.isEnabled() ? "音效 開" : "音效 關";
+  soundToggle.setAttribute("aria-pressed", String(sound.isEnabled()));
 }
 
 function renderMission() {
@@ -135,6 +152,7 @@ function renderAbilities() {
     nextButton.addEventListener("click", () => {
       state = startNextDuel(state);
       render();
+      sound.play("start");
     });
     abilityGrid.append(nextButton);
   }
@@ -209,6 +227,175 @@ function getHeavenText(actor) {
   if (status === "done") return "已使用";
   if (status === "forced") return "本回合必須用";
   return `未使用，剩 ${getRoundsLeft(state)} 回合`;
+}
+
+function createSoundController() {
+  const storageKey = "007-card-duel-sound";
+  let enabled = getStoredSoundPreference(storageKey);
+  let context = null;
+
+  function getContext() {
+    if (!context) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return null;
+      context = new AudioContext();
+    }
+
+    if (context.state === "suspended") {
+      context.resume();
+    }
+
+    return context;
+  }
+
+  function tone(frequency, delay, duration, type = "sine", volume = 0.08) {
+    const audio = getContext();
+    if (!audio) return;
+
+    const start = audio.currentTime + delay;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, start);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+  }
+
+  function sweep(from, to, delay, duration, type = "sine", volume = 0.08) {
+    const audio = getContext();
+    if (!audio) return;
+
+    const start = audio.currentTime + delay;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(from, start);
+    oscillator.frequency.exponentialRampToValueAtTime(to, start + duration);
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+  }
+
+  function play(name) {
+    if (!enabled) return;
+
+    const patterns = {
+      start: () => chord([523, 659, 784], 0.13, "triangle", 0.045),
+      reset: () => sweep(420, 260, 0, 0.12, "triangle", 0.055),
+      toggle: () => chord([659, 880], 0.08, "sine", 0.035),
+      reload: () => sequence([294, 370, 494], "triangle", 0.05),
+      shoot: () => {
+        sweep(900, 190, 0, 0.12, "sawtooth", 0.07);
+        tone(120, 0.03, 0.08, "square", 0.03);
+      },
+      shield: () => chord([392, 523], 0.16, "triangle", 0.045),
+      reflect: () => {
+        sweep(330, 760, 0, 0.12, "sine", 0.06);
+        sweep(760, 330, 0.1, 0.12, "sine", 0.05);
+      },
+      machinegun: () => {
+        for (let index = 0; index < 4; index += 1) tone(150 + index * 18, index * 0.045, 0.045, "square", 0.04);
+      },
+      blackhole: () => {
+        sweep(520, 95, 0, 0.22, "sine", 0.065);
+        tone(180, 0.04, 0.16, "triangle", 0.035);
+      },
+      heaven: () => sequence([523, 659, 784, 1046], "sine", 0.05),
+      elf: () => sequence([880, 740, 988], "triangle", 0.045),
+      win: () => sequence([523, 659, 784, 1046], "triangle", 0.065),
+      lose: () => sequence([392, 330, 262], "triangle", 0.055),
+      draw: () => chord([392, 523, 659], 0.18, "sine", 0.04),
+      block: () => chord([220, 330], 0.11, "triangle", 0.045),
+    };
+
+    patterns[name]?.();
+  }
+
+  function sequence(frequencies, type, volume) {
+    frequencies.forEach((frequency, index) => tone(frequency, index * 0.055, 0.08, type, volume));
+  }
+
+  function chord(frequencies, duration, type, volume) {
+    frequencies.forEach((frequency) => tone(frequency, 0, duration, type, volume));
+  }
+
+  function playAbility(abilityId) {
+    play(abilityId);
+  }
+
+  function playRound(nextState, humanAbilityId, cpuAbilityId) {
+    window.setTimeout(() => {
+      if (nextState.winner === "human") {
+        play("win");
+        return;
+      }
+
+      if (nextState.winner === "cpu") {
+        play("lose");
+        return;
+      }
+
+      if (nextState.winner === "draw") {
+        play("draw");
+        return;
+      }
+
+      if (humanAbilityId === "blackhole" || cpuAbilityId === "blackhole") {
+        play("blackhole");
+        return;
+      }
+
+      if (humanAbilityId === "reflect" || cpuAbilityId === "reflect" || humanAbilityId === "shield" || cpuAbilityId === "shield") {
+        play("block");
+        return;
+      }
+
+      if (humanAbilityId === "heaven" || cpuAbilityId === "heaven") {
+        play("heaven");
+        return;
+      }
+
+      if (humanAbilityId === "elf" || cpuAbilityId === "elf") {
+        play("elf");
+      }
+    }, 130);
+  }
+
+  function setEnabled(nextEnabled) {
+    enabled = nextEnabled;
+    try {
+      window.localStorage.setItem(storageKey, enabled ? "on" : "off");
+    } catch {
+      // localStorage can be unavailable in restrictive browser contexts.
+    }
+  }
+
+  return {
+    isEnabled: () => enabled,
+    play,
+    playAbility,
+    playRound,
+    setEnabled,
+  };
+}
+
+function getStoredSoundPreference(storageKey) {
+  try {
+    return window.localStorage.getItem(storageKey) !== "off";
+  } catch {
+    return true;
+  }
 }
 
 render();

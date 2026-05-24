@@ -325,15 +325,38 @@ h2 {
   cursor: pointer;
 }
 
+.sound-toggle {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid rgba(24, 52, 58, 0.18);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: "Avenir Next", "PingFang TC", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
 .ghost-button:hover {
   border-color: #e86f4f;
   color: #e86f4f;
 }
 
-.ghost-button:focus-visible {
+.ghost-button:focus-visible,
+.sound-toggle:focus-visible {
   border-color: #e86f4f;
   outline: 3px solid rgba(255, 191, 61, 0.5);
   outline-offset: 3px;
+}
+
+.sound-toggle:hover {
+  border-color: #e86f4f;
+  color: #e86f4f;
+}
+
+.sound-toggle[aria-pressed="false"] {
+  opacity: 0.72;
 }
 
 .ability-grid {
@@ -589,6 +612,12 @@ h2 {
     font-size: 1.1rem;
   }
 
+  .sound-toggle {
+    min-height: 34px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+  }
+
   .mission-panel {
     grid-template-columns: 210px minmax(300px, 1fr) 250px;
     gap: 12px;
@@ -788,12 +817,22 @@ h2 {
   }
 
   .scoreboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto;
     width: 100%;
+    gap: 8px;
   }
 
   .scoreboard span {
-    flex: 1;
     justify-content: space-between;
+    min-width: 0;
+    padding: 7px 8px;
+  }
+
+  .sound-toggle {
+    width: auto;
+    min-height: 36px;
+    padding: 0 8px;
   }
 
   .round-track {
