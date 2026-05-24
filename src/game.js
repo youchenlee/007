@@ -267,7 +267,7 @@ function applyActionGains(state, humanAbility, cpuAbility) {
 
 function addActionAmmo(ammo, ownAbility, opponentAbility) {
   if (ownAbility.id === "reload") return Math.min(MAX_AMMO, ammo + 1);
-  if (ownAbility.id === "blackhole" && opponentAbility.type === "attack") return Math.min(MAX_AMMO, ammo + 2);
+  if (ownAbility.id === "blackhole" && opponentAbility.type === "attack") return Math.min(MAX_AMMO, ammo + 1);
   return ammo;
 }
 

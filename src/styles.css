@@ -413,23 +413,46 @@ h2 {
   font-weight: 900;
 }
 
+.ability-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 100%;
+}
+
 .ability-art {
   display: block;
-  width: 88px;
-  height: 66px;
+  width: 112px;
+  height: 84px;
   object-fit: contain;
 }
 
-.ability-copy strong,
+.ability-title {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  max-width: 82%;
+  padding: 3px 7px;
+  border: 1px solid rgba(24, 52, 58, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  font-family: "Avenir Next", "PingFang TC", sans-serif;
+  font-size: clamp(0.82rem, 1.15vw, 1rem);
+  font-weight: 900;
+  line-height: 1;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
 .ability-copy small,
 .ability-cost,
 .disabled-reason {
   display: block;
-}
-
-.ability-copy strong {
-  margin-bottom: 8px;
-  font-size: clamp(1.15rem, 2vw, 1.55rem);
 }
 
 .ability-copy small {
@@ -677,13 +700,14 @@ h2 {
   }
 
   .ability-art {
-    width: 54px;
-    height: 40px;
+    width: 76px;
+    height: 58px;
   }
 
-  .ability-copy strong {
-    margin-bottom: 2px;
-    font-size: 0.92rem;
+  .ability-title {
+    bottom: 3px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
   }
 
   .ability-copy small {
@@ -868,7 +892,7 @@ h2 {
 
   .ability-card {
     flex: 0 0 116px;
-    height: 156px;
+    height: 162px;
     min-height: 0;
     scroll-snap-align: start;
     gap: 6px;
@@ -877,13 +901,14 @@ h2 {
   }
 
   .ability-art {
-    width: 58px;
-    height: 44px;
+    width: 78px;
+    height: 58px;
   }
 
-  .ability-copy strong {
-    margin-bottom: 2px;
-    font-size: 0.95rem;
+  .ability-title {
+    bottom: 3px;
+    padding: 2px 6px;
+    font-size: 0.7rem;
   }
 
   .ability-copy small {

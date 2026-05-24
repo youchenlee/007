@@ -105,9 +105,11 @@ function renderAbilities() {
     button.disabled = !usable;
     button.dataset.ability = ability.id;
     button.innerHTML = `
-      <img class="ability-art" src="${ability.image}" width="120" height="90" alt="${ability.name}" />
+      <span class="ability-visual">
+        <img class="ability-art" src="${ability.image}" width="120" height="90" alt="" aria-hidden="true" />
+        <strong class="ability-title">${ability.name}</strong>
+      </span>
       <span class="ability-copy">
-        <strong>${ability.name}</strong>
         <small>${ability.description}</small>
       </span>
       <span class="ability-meta">

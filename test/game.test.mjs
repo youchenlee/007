@@ -95,8 +95,16 @@ describe("007 game rules", () => {
     const state = resolveRound(gameWithAmmo(1, 1), "blackhole", "shoot");
 
     assert.equal(state.phase, "playing");
-    assert.equal(state.players.human.ammo, 2);
+    assert.equal(state.players.human.ammo, 1);
     assert.equal(state.players.cpu.ammo, 0);
+  });
+
+  it("電腦使用黑洞吸收射擊時不會增加淨子彈數", () => {
+    const state = resolveRound(gameWithAmmo(1, 1), "shoot", "blackhole");
+
+    assert.equal(state.phase, "playing");
+    assert.equal(state.players.human.ammo, 0);
+    assert.equal(state.players.cpu.ammo, 1);
   });
 
   it("黑洞沒有等到射擊時仍會消耗一顆子彈", () => {
