@@ -2,8 +2,11 @@
   "name": "007-card-duel",
   "version": "0.1.0",
   "private": true,
+  "license": "CC0-1.0",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build-static.mjs",
+    "deploy:cloudflare": "npm run build && npx wrangler deploy",
     "test": "node --test"
   }
 }

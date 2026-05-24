@@ -16,11 +16,28 @@
             <h1>007 卡牌對決</h1>
           </div>
           <div class="scoreboard" aria-label="比分">
-            <span>你 <strong id="human-score">0</strong></span>
-            <span>電腦 <strong id="cpu-score">0</strong></span>
+            <span><span id="human-score-name">你</span> <strong id="human-score">0</strong></span>
+            <span><span id="cpu-score-name">電腦</span> <strong id="cpu-score">0</strong></span>
             <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">音效 開</button>
           </div>
         </header>
+
+        <section class="room-panel" aria-label="多人對戰房間">
+          <div class="room-actions">
+            <button class="mode-button is-active" id="solo-mode-button" type="button">對電腦</button>
+            <button class="mode-button" id="create-room-button" type="button">開房間</button>
+            <form class="join-room-form" id="join-room-form">
+              <label for="room-code-input">房間代碼</label>
+              <input id="room-code-input" name="room-code" inputmode="latin" autocomplete="off" maxlength="6" placeholder="ABC123" />
+              <button class="mode-button" type="submit">加入</button>
+            </form>
+          </div>
+          <div class="room-share is-hidden" id="room-share">
+            <input id="room-link" readonly aria-label="房間分享連結" />
+            <button class="ghost-button" id="copy-room-link-button" type="button">複製連結</button>
+          </div>
+          <p class="room-status" id="room-status">目前是對電腦模式。</p>
+        </section>
 
         <section class="mission-panel" aria-label="十回合任務">
           <div class="mission-copy">
@@ -39,7 +56,7 @@
             <div class="agent-head">
               <span class="agent-token">你</span>
               <div>
-                <h2>玩家</h2>
+                <h2 id="human-agent-title">玩家</h2>
                 <p id="human-status">等待出招</p>
               </div>
             </div>
@@ -70,7 +87,7 @@
             <div class="agent-head">
               <span class="agent-token">AI</span>
               <div>
-                <h2>電腦</h2>
+                <h2 id="cpu-agent-title">電腦</h2>
                 <p id="cpu-status">同步出招</p>
               </div>
             </div>

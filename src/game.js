@@ -125,7 +125,12 @@ export function chooseCpuAbility(state, random = Math.random) {
   return weighted[Math.floor(random() * weighted.length)];
 }
 
-export function resolveRound(state, humanAbilityId, cpuAbilityId) {
+const DEFAULT_RESULT_LABELS = {
+  human: "你",
+  cpu: "電腦",
+};
+
+export function resolveRound(state, humanAbilityId, cpuAbilityId, resultLabels = DEFAULT_RESULT_LABELS) {
   assertUsable(state, "human", humanAbilityId);
   assertUsable(state, "cpu", cpuAbilityId);
 
@@ -137,7 +142,7 @@ export function resolveRound(state, humanAbilityId, cpuAbilityId) {
   const winner = getHeavenWinner(humanAbility, cpuAbility) ?? getWinner(hitHuman, hitCpu);
   const afterAction = winner ? afterCost : applyActionGains(afterCost, humanAbility, cpuAbility);
   const nextPlayers = applyWinner(afterAction.players, winner);
-  const result = buildResult(humanAbility, cpuAbility, hitHuman, hitCpu, winner);
+  const result = buildResult(humanAbility, cpuAbility, hitHuman, hitCpu, winner, resultLabels);
 
   return {
     ...afterAction,
@@ -317,32 +322,32 @@ function applyWinner(players, winner) {
   return players;
 }
 
-function buildResult(humanAbility, cpuAbility, hitHuman, hitCpu, winner) {
-  const base = `你使用「${humanAbility.name}」，電腦使用「${cpuAbility.name}」。`;
+function buildResult(humanAbility, cpuAbility, hitHuman, hitCpu, winner, labels) {
+  const base = `${labels.human}使用「${humanAbility.name}」，${labels.cpu}使用「${cpuAbility.name}」。`;
 
-  if (humanAbility.id === "heaven" || cpuAbility.id === "heaven") return buildHeavenResult(base, humanAbility, cpuAbility, winner);
-  if (winner === "human") return `${base} 你命中電腦，拿下這局。`;
-  if (winner === "cpu") return `${base} 電腦命中你，這局由電腦拿下。`;
+  if (humanAbility.id === "heaven" || cpuAbility.id === "heaven") return buildHeavenResult(base, humanAbility, cpuAbility, winner, labels);
+  if (winner === "human") return `${base} ${labels.human}命中${labels.cpu}，拿下這局。`;
+  if (winner === "cpu") return `${base} ${labels.cpu}命中${labels.human}，拿下這局。`;
   if (winner === "draw") return `${base} 雙方同時中彈，這局平手。`;
-  if (humanAbility.id === "blackhole" || cpuAbility.id === "blackhole") return buildBlackholeResult(base, humanAbility, cpuAbility);
+  if (humanAbility.id === "blackhole" || cpuAbility.id === "blackhole") return buildBlackholeResult(base, humanAbility, cpuAbility, labels);
   if (humanAbility.id === "elf" || cpuAbility.id === "elf") return `${base} 小精靈沒有等到上天堂，場面繼續僵持。`;
   if (humanAbility.id === "reflect" && cpuAbility.type !== "attack") return `${base} 反彈罩沒有等到攻擊。`;
-  if (cpuAbility.id === "reflect" && humanAbility.type !== "attack") return `${base} 電腦的反彈罩沒有等到攻擊。`;
+  if (cpuAbility.id === "reflect" && humanAbility.type !== "attack") return `${base} ${labels.cpu}的反彈罩沒有等到攻擊。`;
   if (humanAbility.type === "attack" || cpuAbility.type === "attack") return `${base} 攻擊被擋下或互相抵銷，繼續下一回合。`;
   if (!hitHuman && !hitCpu) return `${base} 沒有人中彈，繼續下一回合。`;
   return base;
 }
 
-function buildBlackholeResult(base, humanAbility, cpuAbility) {
-  if (humanAbility.id === "blackhole" && cpuAbility.type === "attack") return `${base} 黑洞吸收電腦射來的子彈，轉成你的子彈。`;
-  if (cpuAbility.id === "blackhole" && humanAbility.type === "attack") return `${base} 電腦的黑洞吸收你射出的子彈。`;
+function buildBlackholeResult(base, humanAbility, cpuAbility, labels) {
+  if (humanAbility.id === "blackhole" && cpuAbility.type === "attack") return `${base} 黑洞吸收${labels.cpu}射來的子彈，轉成${labels.human}的子彈。`;
+  if (cpuAbility.id === "blackhole" && humanAbility.type === "attack") return `${base} ${labels.cpu}的黑洞吸收${labels.human}射出的子彈。`;
   if (humanAbility.id === "blackhole") return `${base} 黑洞沒有等到子彈，白白消耗 1 顆子彈。`;
-  return `${base} 電腦的黑洞沒有等到子彈。`;
+  return `${base} ${labels.cpu}的黑洞沒有等到子彈。`;
 }
 
-function buildHeavenResult(base, humanAbility, cpuAbility, winner) {
+function buildHeavenResult(base, humanAbility, cpuAbility, winner, labels) {
   if (humanAbility.id === "elf" || cpuAbility.id === "elf") {
-    return `${base} 小精靈抓到上天堂，${winner === "human" ? "你" : "電腦"}反制成功並拿下這局。`;
+    return `${base} 小精靈抓到上天堂，${winner === "human" ? labels.human : labels.cpu}反制成功並拿下這局。`;
   }
   if (humanAbility.id === "heaven" && cpuAbility.id === "heaven") return `${base} 雙方都完成上天堂任務，繼續下一回合。`;
   return `${base} 上天堂任務完成，繼續下一回合。`;

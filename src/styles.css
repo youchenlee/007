@@ -121,6 +121,99 @@ h2 {
   font-size: 1.4rem;
 }
 
+.room-panel {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.68);
+  font-family: "Avenir Next", "PingFang TC", sans-serif;
+}
+
+.room-actions,
+.join-room-form,
+.room-share {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.join-room-form {
+  min-width: 0;
+}
+
+.join-room-form label {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.join-room-form input,
+.room-share input {
+  min-height: 38px;
+  min-width: 0;
+  border: 1px solid rgba(36, 64, 68, 0.18);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+}
+
+.join-room-form input {
+  width: 96px;
+  padding: 0 10px;
+  text-transform: uppercase;
+}
+
+.room-share input {
+  flex: 1;
+  padding: 0 12px;
+  font-size: 0.82rem;
+}
+
+.mode-button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid rgba(36, 64, 68, 0.18);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: "Avenir Next", "PingFang TC", sans-serif;
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.mode-button.is-active {
+  border-color: var(--brass);
+  background: #fff4bd;
+  color: #8c5b00;
+}
+
+.mode-button:hover,
+.mode-button:focus-visible,
+.join-room-form input:focus,
+.room-share input:focus {
+  border-color: #e86f4f;
+  outline: 3px solid rgba(255, 191, 61, 0.38);
+  outline-offset: 2px;
+}
+
+.room-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.room-share.is-hidden {
+  display: none;
+}
+
 .mission-panel {
   display: grid;
   grid-template-columns: minmax(180px, 0.7fr) minmax(260px, 1.2fr) minmax(250px, 0.9fr);
@@ -581,7 +674,7 @@ h2 {
     display: grid;
     height: calc(100svh - 20px);
     min-height: 0;
-    grid-template-rows: auto auto minmax(155px, 0.72fr) minmax(260px, 1fr) auto;
+    grid-template-rows: auto auto auto minmax(145px, 0.72fr) minmax(250px, 1fr) auto;
     gap: 10px;
     padding: 14px;
     overflow: hidden;
@@ -615,6 +708,32 @@ h2 {
   .sound-toggle {
     min-height: 34px;
     padding: 0 9px;
+    font-size: 0.74rem;
+  }
+
+  .room-panel {
+    gap: 6px;
+    margin-top: 0;
+    padding: 8px;
+  }
+
+  .room-actions,
+  .room-share {
+    gap: 6px;
+  }
+
+  .mode-button,
+  .join-room-form input,
+  .room-share input {
+    min-height: 32px;
+    font-size: 0.74rem;
+  }
+
+  .join-room-form label {
+    display: none;
+  }
+
+  .room-status {
     font-size: 0.74rem;
   }
 
@@ -833,6 +952,38 @@ h2 {
     width: auto;
     min-height: 36px;
     padding: 0 8px;
+  }
+
+  .room-panel {
+    margin-top: 12px;
+    padding: 10px;
+  }
+
+  .room-actions {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .join-room-form {
+    grid-column: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .join-room-form label {
+    display: none;
+  }
+
+  .room-share {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .mode-button,
+  .join-room-form input,
+  .room-share input {
+    min-height: 36px;
+    font-size: 0.78rem;
   }
 
   .round-track {
