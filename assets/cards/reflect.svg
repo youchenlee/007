@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-labelledby="title">
   <title id="title">反彈罩</title>
-  <rect width="120" height="90" rx="18" fill="#eef9ff"/>
-  <circle cx="60" cy="46" r="27" fill="#9bdded" stroke="#3d9bb5" stroke-width="5"/>
+  <defs>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#4d8fa7" flood-opacity=".2"/>
+    </filter>
+    <radialGradient id="bubble" cx="38%" cy="28%" r="65%">
+      <stop stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#a8ecf7"/>
+      <stop offset="1" stop-color="#6cc9df"/>
+    </radialGradient>
+  </defs>
+  <rect width="120" height="90" rx="20" fill="#edfaff"/>
+  <circle cx="60" cy="46" r="29" fill="url(#bubble)" stroke="#3d9bb5" stroke-width="5" filter="url(#soft)"/>
   <path d="M78 36c-9-11-27-10-35 2" fill="none" stroke="#fff6d9" stroke-width="7" stroke-linecap="round"/>
   <path d="M43 38l-1-13M43 38l13-2" fill="none" stroke="#fff6d9" stroke-width="6" stroke-linecap="round"/>
   <path d="M42 57c9 10 27 9 35-3" fill="none" stroke="#fff6d9" stroke-width="7" stroke-linecap="round"/>
   <path d="M77 54l1 13M77 54l-13 2" fill="none" stroke="#fff6d9" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="51" cy="45" r="2.5" fill="#244044"/>
+  <circle cx="68" cy="45" r="2.5" fill="#244044"/>
+  <path d="M54 54c4 3 8 3 12 0" fill="none" stroke="#244044" stroke-width="3" stroke-linecap="round"/>
 </svg>
