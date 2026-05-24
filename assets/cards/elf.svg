@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-labelledby="title">
+  <title id="title">小精靈</title>
+  <rect width="120" height="90" rx="18" fill="#efffe8"/>
+  <circle cx="60" cy="42" r="18" fill="#ffd9bd"/>
+  <path d="M43 37l-18-9 13 19" fill="#8bd48b" stroke="#4a9a63" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M77 37l18-9-13 19" fill="#8bd48b" stroke="#4a9a63" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="53" cy="41" r="3" fill="#2b2336"/>
+  <circle cx="67" cy="41" r="3" fill="#2b2336"/>
+  <path d="M54 52c4 4 8 4 12 0" fill="none" stroke="#2b2336" stroke-width="4" stroke-linecap="round"/>
+  <path d="M60 20l5 9h-10z" fill="#f2c75c"/>
+</svg>

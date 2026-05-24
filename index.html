@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>007 卡牌對決</title>
+    <link rel="icon" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="8" fill="%23143d32"/%3E%3Ctext x="32" y="40" text-anchor="middle" font-size="24" font-family="serif" fill="%23f1ce70"%3E007%3C/text%3E%3C/svg%3E' />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="table" aria-label="007 卡牌對決">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">007 Card Duel</p>
+            <h1>007 卡牌對決</h1>
+          </div>
+          <div class="scoreboard" aria-label="比分">
+            <span>你 <strong id="human-score">0</strong></span>
+            <span>電腦 <strong id="cpu-score">0</strong></span>
+          </div>
+        </header>
+
+        <section class="mission-panel" aria-label="十回合任務">
+          <div class="mission-copy">
+            <p class="eyebrow">Ten Round Mission</p>
+            <h2>十回合內必須上天堂一次</h2>
+          </div>
+          <div class="round-track" id="round-track" aria-label="回合進度"></div>
+          <div class="heaven-status" aria-label="上天堂狀態">
+            <span id="human-heaven-status">你：未使用</span>
+            <span id="cpu-heaven-status">電腦：未使用</span>
+          </div>
+        </section>
+
+        <section class="duel-board" aria-live="polite">
+          <article class="agent-panel human-panel">
+            <div class="agent-head">
+              <span class="agent-token">你</span>
+              <div>
+                <h2>玩家</h2>
+                <p id="human-status">等待出招</p>
+              </div>
+            </div>
+            <div class="ammo-track" id="human-ammo" aria-label="玩家子彈數"></div>
+            <div class="played-card" id="human-played">尚未出招</div>
+          </article>
+
+          <div class="center-stage" aria-hidden="true">
+            <svg viewBox="0 0 220 220" role="img">
+              <title>007 對決標誌</title>
+              <defs>
+                <linearGradient id="ring" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#f8e7a1" />
+                  <stop offset="48%" stop-color="#d93d2b" />
+                  <stop offset="100%" stop-color="#49b47d" />
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="92" fill="none" stroke="url(#ring)" stroke-width="10" />
+              <path d="M52 132 C78 78, 142 78, 168 132" fill="none" stroke="#f8f1de" stroke-width="12" stroke-linecap="round" />
+              <path d="M74 132 L146 132" stroke="#f8f1de" stroke-width="12" stroke-linecap="round" />
+              <path d="M88 96 L110 132 L132 96" fill="none" stroke="#d93d2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="110" cy="151" r="8" fill="#49b47d" />
+            </svg>
+            <p id="round-label">第 1 回合</p>
+          </div>
+
+          <article class="agent-panel cpu-panel">
+            <div class="agent-head">
+              <span class="agent-token">AI</span>
+              <div>
+                <h2>電腦</h2>
+                <p id="cpu-status">同步出招</p>
+              </div>
+            </div>
+            <div class="ammo-track" id="cpu-ammo" aria-label="電腦子彈數"></div>
+            <div class="played-card is-hidden" id="cpu-played">?</div>
+          </article>
+        </section>
+
+        <section class="action-zone" aria-labelledby="ability-heading">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Abilities</p>
+              <h2 id="ability-heading">選一個能力</h2>
+            </div>
+            <button class="ghost-button" id="reset-button" type="button">重新開始</button>
+          </div>
+          <div class="ability-grid" id="ability-grid"></div>
+        </section>
+
+        <section class="result-zone">
+          <p id="result-text">雙方同時出牌。不能用的能力會變暗，可以用的能力會亮起來。</p>
+          <ol id="battle-log" class="battle-log" aria-label="對戰紀錄"></ol>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

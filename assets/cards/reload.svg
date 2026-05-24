@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-labelledby="title">
+  <title id="title">裝子彈</title>
+  <rect width="120" height="90" rx="18" fill="#fff5d8"/>
+  <path d="M34 61c13-20 32-30 55-27" fill="none" stroke="#4fb57c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 23l17 14-20 9" fill="none" stroke="#4fb57c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="46" width="38" height="14" rx="7" fill="#f2c75c"/>
+  <circle cx="69" cy="53" r="7" fill="#d94b38"/>
+</svg>

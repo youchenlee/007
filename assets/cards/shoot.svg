@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-labelledby="title">
+  <title id="title">射子彈</title>
+  <rect width="120" height="90" rx="18" fill="#ffe8df"/>
+  <rect x="24" y="39" width="43" height="16" rx="8" fill="#f0c15a"/>
+  <circle cx="68" cy="47" r="8" fill="#d9432f"/>
+  <path d="M78 47h19" stroke="#d9432f" stroke-width="7" stroke-linecap="round"/>
+  <path d="M97 47l-9-7M97 47l-9 7" stroke="#d9432f" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" role="img" aria-labelledby="title">
+  <title id="title">保護網</title>
+  <rect width="120" height="90" rx="18" fill="#e9fff0"/>
+  <path d="M60 18l32 10v19c0 18-13 29-32 36-19-7-32-18-32-36V28z" fill="#78d69b" stroke="#2b8d62" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M43 48l11 11 24-26" fill="none" stroke="#fff7d6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
